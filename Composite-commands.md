@@ -36,3 +36,15 @@ Command turnAround = new TurnAroundCommand(drivetrain);
 
 Command composite = forward.andThen(openArm.also(turnAround));
 ```
+# Just To Show Its Versatility
+Consider three commands, `CommandA`, `CommandB`, and `CommandC`. `CommandA` takes 5 seconds, `CommandB` takes 10 seconds, and `CommandC` takes 6 seconds. Suppose now we want to composite a command like this timeline.
+![ExampleTimeline](https://github.com/liangyiliang/CommandBasedFTC_SDK/blob/master/doc/compositeexample.png) 
+
+This can easily be done. Recall the `WaitCommand` we made in the "Command" section that doesn't do anything, but ends at a specified number of seconds. Let's use that!
+
+The new command would be
+```
+commandA.andThen(commandB).also(new WaitCommand(7).andThen(commandC));
+```
+
+That's amazing, eh?
