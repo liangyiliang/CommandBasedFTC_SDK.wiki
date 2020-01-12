@@ -99,6 +99,6 @@ In the Subsystems section, we have talked about using the `periodic` method of `
 That's when the `setDefaultCommand` function of `Subsystem` (with one `Command` parameter) comes in handy. It sets the default command (obviously, as its name implies) of a subsystem.
 
 # Never-Finishing Commands
-Sometimes, we would want a command to keep on running forever, with no "ending conditions", until we turn off the `OpMode`. We can do it in our case - just make `isFinished()` always return false. 
+Sometimes, we would want a command to keep on running forever, with no "ending conditions", until we turn off the `OpMode`. For example, a complex "driver assist" program would require the command to always keep track of the driver's operations. We can do it in our case - just make `isFinished()` always return false. 
 
 Don't worry - it's safe. The CommandScheduler's execution of commands is dependent on whether the `OpMode` is active or not (if you are using `CommandBasedTeleOp` and `CommandBasedAuto` - otherwise you need to manually set it in `CommandScheduler`'s interface). 
