@@ -60,6 +60,9 @@ There are a few things to keep note of.
 * Do expect the `execute()` method to be executed again, again, again, ..., and again, until `isFinished()` returns true. Therefore, you shouldn't put time-consuming statements in it.
 * The `end()` method should always do something that stop the robot from moving.
 
+# Command Requirements
+In the constructor, you should always use `addRequirements` method that takes an arbitrary number of `Subsystem`s and add them into the "requirements" of the command. If the requirements are added, the CommandScheduler will throw an exception (and will not schedule a command) if the requirements are not met (i.e. a Subsystem is not registered by the OpMode). This makes programming safer.
+
 # Another example with encoders.
 Suppose we have the following `LowerRobotCommand` that uses a subsystem `Elevator`. An `Elevator` has methods `raise()`, `lower()`, `stop()`, and `getEncoderPosition()`. 
 ```
@@ -102,3 +105,34 @@ That's when the `setDefaultCommand` function of `Subsystem` (with one `Command` 
 Sometimes, we would want a command to keep on running forever, with no "ending conditions", until we turn off the `OpMode`. For example, a complex "driver assist" program would require the command to always keep track of the driver's operations. We can do it in our case - just make `isFinished()` always return false. 
 
 Don't worry - it's safe. The CommandScheduler's execution of commands is dependent on whether the `OpMode` is active or not (if you are using `CommandBasedTeleOp` and `CommandBasedAuto` - otherwise you need to manually set it in `CommandScheduler`'s interface). 
+
+# A Useful Command: `Wait`
+The following command is something I find useful. It doesn't do anything, but waits for a specified number of seconds before `isFinished()` returns true.
+```
+package org.firstinspires.ftc.teamcode.commands;
+
+import com.qualcomm.robotcore.util.ElapsedTime;
+
+import org.commandftc.Command;
+
+public class WaitCommand extends Command {
+    private ElapsedTime timer;
+    private double targetSeconds;
+
+    public WaitCommand(double targetSeconds) {
+        timer = new ElapsedTime();
+        this.targetSeconds = targetSeconds;
+    }
+
+    @Override
+    public void init() {
+        timer.reset();
+    }
+
+    @Override
+    public boolean isFinished() {
+        return timer.seconds() >= targetSeconds;
+    }
+}
+```
+You may be surprised to see that I didn't override the `init` and `execute` methods. The reason is that in `Command` class, these methods already have "default" behaviors of doing nothing, so we don't need to override them.
