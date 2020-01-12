@@ -1,5 +1,6 @@
 # Introduction
 An individual command is very powerful at accomplishing a large variety of tasks, but if we have a lot of them, it would be very cumbersome. For example, if we want the robot to drive from point A to point B, and then drive from point B to point C, then we would need to create a new command and write a bunch of code. Yikes!
+
 A composite command is a command that is made up of multiple sub-commands. You can tell them to happen sequentially (one after another) or in parallel (multiple commands happening at the same time.) These different types of composite commands have different `java` classes and can be summarized by the following list. 
 * `SequentialCommand`: the sub-commands run sequentially.
 * `ParallelWaitCommand`: the sub-commands run simultaneously, ending when all sub-commands have ended.
@@ -36,7 +37,7 @@ Command turnAround = new TurnAroundCommand(drivetrain);
 
 Command composite = forward.andThen(openArm.also(turnAround));
 ```
-# Just To Show Its Versatility
+# Just To Show Off Its Versatility
 Consider three commands, `CommandA`, `CommandB`, and `CommandC`. `CommandA` takes 5 seconds, `CommandB` takes 10 seconds, and `CommandC` takes 6 seconds. Suppose now we want to composite a command like this timeline.
 ![ExampleTimeline](https://github.com/liangyiliang/CommandBasedFTC_SDK/blob/master/doc/compositeexample.png) 
 
